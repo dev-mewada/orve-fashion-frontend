@@ -1,0 +1,86 @@
+.orve-auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  background-color: rgba(16, 44, 80, 0.58);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.orve-auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--orve-cream-soft);
+  border: 1px solid var(--border-strong);
+  border-top: 5px solid var(--orve-orange);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-editorial);
+}
+
+.orve-auth-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-hairline);
+  background: var(--orve-white);
+  color: var(--orve-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.orve-auth-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orve-orange);
+  margin-bottom: 0.85rem;
+}
+
+.orve-auth-modal__title {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  color: var(--orve-navy);
+  margin-bottom: 0.75rem;
+}
+
+.orve-auth-modal__copy {
+  color: var(--text-muted);
+  margin-bottom: 1.65rem;
+  line-height: 1.6;
+}
+
+.orve-auth-modal__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.orve-auth-modal__dismiss {
+  margin-top: 1.15rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--orve-navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.35rem;
+}
+
+@media (max-width: 480px) {
+  .orve-auth-modal__actions {
+    grid-template-columns: 1fr;
+  }
+}

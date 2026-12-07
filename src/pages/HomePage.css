@@ -1,0 +1,532 @@
+/* 3. Hero */
+.orve-hero {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.orve-hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+}
+
+.orve-hero__title {
+  font-size: clamp(2.8rem, 5.5vw, 5.1rem);
+  line-height: 0.98;
+  color: var(--orve-navy);
+  margin-block: 1rem 1.35rem;
+}
+
+.orve-hero__italic {
+  font-style: italic;
+  color: var(--orve-orange);
+}
+
+.orve-hero__lead {
+  max-width: 48ch;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.orve-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.orve-hero__meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.orve-hero__meta strong {
+  display: block;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orve-navy);
+}
+
+.orve-hero__meta span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.orve-hero__visual {
+  position: relative;
+  padding: 1.25rem 0 0 1.25rem;
+}
+
+.orve-hero__orange-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 72%;
+  background-color: var(--orve-orange);
+  z-index: 0;
+}
+
+.orve-hero__frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--orve-navy);
+  box-shadow: var(--shadow-editorial);
+}
+
+.orve-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orve-hero__navy-badge {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 2.2rem;
+  z-index: 2;
+  background-color: var(--orve-navy);
+  color: var(--orve-cream);
+  padding: 0.9rem 1.25rem;
+  border-left: 4px solid var(--orve-orange);
+  box-shadow: var(--shadow-card);
+}
+
+.orve-hero__navy-badge span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--orve-orange);
+}
+
+.orve-hero__navy-badge small {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* 4. Manifesto */
+.orve-manifesto {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--orve-cream-soft);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.orve-manifesto__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.orve-manifesto__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orve-navy);
+}
+
+.orve-manifesto__headline {
+  font-size: clamp(3.1rem, 8.8vw, 7.6rem);
+  line-height: 0.92;
+  color: var(--orve-navy);
+  letter-spacing: -0.03em;
+}
+
+.orve-manifesto__bar {
+  margin-top: 2rem;
+  height: 6px;
+  width: min(320px, 60%);
+  background: linear-gradient(90deg, var(--orve-orange) 0%, var(--orve-navy) 100%);
+}
+
+/* Shared Section Spacing */
+.orve-section,
+.orve-collections {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.orve-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.orve-section-title {
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  color: var(--orve-navy);
+  margin-top: 0.5rem;
+}
+
+/* 5 & 6. Category Showcase */
+.orve-collections__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+}
+
+.orve-collections__stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.orve-cat-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--orve-navy);
+  color: var(--orve-white);
+  min-height: 310px;
+}
+
+.orve-cat-card--tall {
+  min-height: 640px;
+}
+
+.orve-cat-card--orange {
+  background-color: var(--orve-orange);
+}
+
+.orve-cat-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.orve-cat-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+  transition: transform 700ms var(--ease-editorial), opacity var(--transition-fast);
+}
+
+.orve-cat-card:hover .orve-cat-card__media img {
+  transform: scale(1.05);
+  opacity: 0.96;
+}
+
+.orve-cat-card__overlay {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  padding: 2rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 44, 80, 0.84) 100%);
+}
+
+.orve-cat-card--orange .orve-cat-card__overlay {
+  background: linear-gradient(180deg, transparent 0%, rgba(36, 36, 36, 0.84) 100%);
+}
+
+.orve-cat-card__num {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--orve-orange);
+  background-color: var(--orve-cream);
+  padding: 0.24rem 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.orve-cat-card__overlay h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.orve-cat-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.orve-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* 8. Horizontal Runway */
+.orve-runway-band {
+  background-color: var(--orve-navy);
+  color: var(--orve-cream);
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  overflow: hidden;
+  border-top: 4px solid var(--orve-orange);
+  border-bottom: 4px solid var(--orve-orange);
+}
+
+.orve-runway-band__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.2rem;
+}
+
+.orve-runway-band__sub {
+  max-width: 44ch;
+  color: rgba(243, 235, 221, 0.78);
+  margin: 0;
+}
+
+.orve-runway-track {
+  display: flex;
+  gap: 1.5rem;
+  padding-inline: var(--gutter);
+  width: max-content;
+}
+
+.orve-runway-slide {
+  width: clamp(260px, 26vw, 340px);
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 235, 221, 0.16);
+  padding: 1rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.orve-runway-slide:hover {
+  border-color: var(--orve-orange);
+  transform: translateY(-4px);
+}
+
+.orve-runway-slide__num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--orve-orange);
+  margin-bottom: 0.65rem;
+}
+
+.orve-runway-slide__media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.orve-runway-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orve-runway-slide__meta span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 235, 221, 0.68);
+}
+
+.orve-runway-slide__meta h4 {
+  font-size: 1.28rem;
+  color: var(--orve-white);
+  margin-block: 0.25rem 0.4rem;
+}
+
+.orve-runway-slide__meta strong {
+  color: var(--orve-orange);
+}
+
+/* 9. Featured Editorial Campaign */
+.orve-campaign {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.orve-campaign__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.orve-campaign__media-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--orve-cream-deep);
+}
+
+.orve-campaign__img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+}
+
+.orve-campaign__panel {
+  background-color: var(--orve-navy);
+  color: var(--orve-cream);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.orve-campaign__title {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  color: var(--orve-white);
+}
+
+.orve-campaign__copy {
+  color: rgba(243, 235, 221, 0.84);
+  max-width: 46ch;
+}
+
+/* 11. Brand Story */
+.orve-story {
+  background-color: var(--orve-cream-soft);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.orve-story__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.orve-story__copy p {
+  color: var(--text-muted);
+  max-width: 48ch;
+  margin-top: 1rem;
+}
+
+.orve-story__copy .orve-btn {
+  margin-top: 1rem;
+}
+
+.orve-story__collage {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+.orve-story__img-a,
+.orve-story__img-b {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.orve-story__img-a {
+  aspect-ratio: 3 / 4;
+}
+
+.orve-story__img-b {
+  aspect-ratio: 1 / 1;
+}
+
+.orve-story__img-a img,
+.orve-story__img-b img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 12. Newsletter */
+.orve-newsletter {
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+}
+
+.orve-newsletter__box {
+  background-color: var(--orve-white);
+  border: 1px solid var(--border-strong);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.orve-newsletter__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  color: var(--orve-navy);
+  margin-block: 0.5rem 0.45rem;
+}
+
+.orve-newsletter__desc {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.orve-newsletter__form {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.orve-newsletter__form .orve-input {
+  flex: 1 1 260px;
+}
+
+.orve-newsletter__note {
+  font-size: 0.85rem;
+  color: var(--orve-navy);
+  background-color: var(--orve-cream);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--orve-orange);
+  margin: 0;
+}
+
+.orve-home__api-notice {
+  background-color: var(--orve-white);
+  border: 1px solid var(--orve-orange);
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+  .orve-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .orve-hero__grid,
+  .orve-collections__grid,
+  .orve-campaign__grid,
+  .orve-story__grid {
+    grid-template-columns: 1fr;
+  }
+  .orve-cat-card--tall {
+    min-height: 400px;
+  }
+  .orve-runway-track {
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+  }
+  .orve-runway-slide {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .orve-hero__meta,
+  .orve-grid-4,
+  .orve-story__collage {
+    grid-template-columns: 1fr;
+  }
+}

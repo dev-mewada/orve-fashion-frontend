@@ -1,0 +1,169 @@
+.orve-admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  background-color: var(--orve-cream);
+}
+
+.orve-admin-sidebar {
+  background-color: var(--orve-navy);
+  color: var(--orve-cream);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid rgba(243, 235, 221, 0.14);
+}
+
+.orve-admin-sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(243, 235, 221, 0.15);
+}
+
+.orve-admin-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.orve-admin-sidebar__wordmark {
+  font-size: 1.45rem;
+}
+
+.orve-admin-sidebar__tag {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orve-orange);
+  margin-top: 0.15rem;
+}
+
+.orve-admin-sidebar__close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--orve-cream);
+  cursor: pointer;
+}
+
+.orve-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  flex: 1;
+}
+
+.orve-admin-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  background: transparent;
+  border: none;
+  color: rgba(243, 235, 221, 0.82);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.orve-admin-nav__link:hover {
+  background-color: rgba(243, 235, 221, 0.08);
+  color: var(--orve-white);
+}
+
+.orve-admin-nav__link.is-active {
+  background-color: var(--orve-orange);
+  color: var(--orve-white);
+  font-weight: 600;
+}
+
+.orve-admin-sidebar__foot {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(243, 235, 221, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.orve-admin-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.orve-admin-topbar {
+  height: 70px;
+  padding-inline: clamp(1rem, 3vw, 2.2rem);
+  background-color: var(--orve-cream-soft);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.orve-admin-topbar__menu {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  padding: 0.4rem;
+  color: var(--orve-navy);
+  cursor: pointer;
+}
+
+.orve-admin-topbar__user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.orve-admin-topbar__user span {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--orve-navy);
+}
+
+.orve-admin-topbar__user small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.orve-admin-content {
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .orve-admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .orve-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1500;
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-fast);
+  }
+  .orve-admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .orve-admin-sidebar__close,
+  .orve-admin-topbar__menu {
+    display: inline-flex;
+  }
+}

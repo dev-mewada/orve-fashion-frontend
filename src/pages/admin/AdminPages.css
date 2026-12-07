@@ -1,0 +1,153 @@
+.orve-admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.orve-admin-head h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--orve-navy);
+}
+
+.orve-admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.orve-kpi-card {
+  background-color: var(--orve-white);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--orve-navy);
+  padding: 1.35rem;
+}
+
+.orve-kpi-card--orange {
+  border-top-color: var(--orve-orange);
+}
+
+.orve-kpi-card span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.orve-kpi-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  color: var(--orve-navy);
+  margin-top: 0.35rem;
+}
+
+.orve-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.orve-admin-toolbar .orve-input,
+.orve-admin-toolbar .orve-select {
+  width: auto;
+  min-width: 220px;
+}
+
+.orve-table-wrap {
+  background-color: var(--orve-white);
+  border: 1px solid var(--border-strong);
+  overflow-x: auto;
+}
+
+.orve-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.orve-table th,
+.orve-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+
+.orve-table th {
+  background-color: var(--orve-cream-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orve-navy);
+}
+
+.orve-table-thumb {
+  width: 48px;
+  height: 62px;
+  object-fit: cover;
+  border: 1px solid var(--border-hairline);
+}
+
+.orve-table-actions {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.orve-icon-action {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-hairline);
+  background: var(--orve-cream-soft);
+  color: var(--orve-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.orve-icon-action:hover {
+  border-color: var(--orve-orange);
+  color: var(--orve-orange);
+}
+
+.orve-admin-form-card {
+  background-color: var(--orve-white);
+  border: 1px solid var(--border-strong);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  max-width: 960px;
+}
+
+.orve-image-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: var(--orve-cream-soft);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 0.75rem;
+}
+
+.orve-image-row img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 720px) {
+  .orve-image-row {
+    grid-template-columns: 1fr;
+  }
+}

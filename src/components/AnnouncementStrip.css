@@ -1,0 +1,54 @@
+.orve-announcement {
+  height: var(--announcement-height);
+  background-color: var(--orve-navy);
+  color: var(--orve-cream);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(243, 235, 221, 0.14);
+}
+
+.orve-announcement__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: orveMarquee 32s linear infinite;
+}
+
+.orve-announcement:hover .orve-announcement__track {
+  animation-play-state: paused;
+}
+
+.orve-announcement__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.orve-announcement__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--orve-orange);
+}
+
+@keyframes orveMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orve-announcement__track {
+    animation: none;
+  }
+}
