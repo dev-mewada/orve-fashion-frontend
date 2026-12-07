@@ -13,7 +13,7 @@ import CartPage from './pages/CartPage';
 import { RegistrationOtpPage, ForgotPasswordOtpPage } from './pages/AuthPages';
 import { AppRoutes } from './App';
 import { resolveApiBaseUrl } from './services/api';
-import { cartApi } from './services/endpoints';
+import { cartApi, catalogApi } from './services/endpoints';
 
 function createTestStore(preloadedState = {}) {
   return configureStore({
@@ -202,5 +202,47 @@ describe('ORVÉ Frontend Storefront, Auth Guard & Email OTP UI', () => {
     expect(resolveApiBaseUrl({ PROD: true })).toBe(
       'https://orve-fashion-backend.onrender.com/api'
     );
+  });
+
+  it('Lazy /shop route loads catalog products, handles empty state and retry state', async () => {
+    const getCategoriesSpy = vi
+      .spyOn(catalogApi, 'getCategories')
+      .mockResolvedValue({ categories: [] });
+    const getProductsSpy = vi
+      .spyOn(catalogApi, 'getProducts')
+      .mockResolvedValueOnce({
+        items: [sampleProduct],
+        pagination: { page: 1, totalPages: 1, total: 1 },
+      })
+      .mockRejectedValueOnce(new Error('Network unavailable'))
+      .mockResolvedValueOnce({
+        items: [],
+        pagination: { page: 1, totalPages: 1, total: 0 },
+      });
+
+    const store = createTestStore({
+      auth: { user: null, initialized: true, loading: false, error: null },
+    });
+
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={['/shop']}>
+          <AppRoutes />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    expect(await screen.findByText(/Solstice Architectural Wool Trench/i)).toBeInTheDocument();
+    expect(getCategoriesSpy).toHaveBeenCalled();
+
+    // Trigger filter change -> error state + Retry button
+    fireEvent.change(screen.getByLabelText(/Sort products/i), { target: { value: 'price_asc' } });
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Network unavailable/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /Retry/i }));
+    expect(
+      await screen.findByText(/No runway pieces match those criteria\./i)
+    ).toBeInTheDocument();
+    expect(getProductsSpy).toHaveBeenCalledTimes(3);
   });
 });

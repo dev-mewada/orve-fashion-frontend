@@ -18,7 +18,8 @@ export const authApi = {
 };
 
 export const catalogApi = {
-  getProducts: (params) => api.get('/products', { params }).then((r) => r.data),
+  getProducts: (params, config = {}) =>
+    api.get('/products', { params, ...config }).then((r) => r.data),
   getProduct: (idOrSlug) => api.get(`/products/${idOrSlug}`).then((r) => r.data),
   addReview: (productId, payload) =>
     api.post(`/products/${productId}/reviews`, payload).then((r) => r.data),

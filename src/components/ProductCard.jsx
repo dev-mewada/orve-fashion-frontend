@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
@@ -14,10 +14,10 @@ import './ProductCard.css';
 
 const FALLBACK_IMAGE = '/images/hero-runway.jpg';
 
-export default function ProductCard({ product, index = 0 }) {
+function ProductCard({ product, index = 0 }) {
   const dispatch = useDispatch();
   const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const rafRef = useRef(null);
   const [imgSrc, setImgSrc] = useState(
     product.primaryImage || product.images?.[0]?.imageUrl || FALLBACK_IMAGE
   );
@@ -28,6 +28,17 @@ export default function ProductCard({ product, index = 0 }) {
   const user = useSelector((state) => state.auth.user);
   const wishlistItems = useSelector((state) => state.wishlist.items);
 
+  useEffect(() => {
+    setImgSrc(product.primaryImage || product.images?.[0]?.imageUrl || FALLBACK_IMAGE);
+  }, [product.primaryImage, product.images]);
+
+  useEffect(
+    () => () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    },
+    []
+  );
+
   const productRoute = `/product/${product.slug || product.id}`;
 
   const isWishlisted = wishlistItems.some(
@@ -36,17 +47,26 @@ export default function ProductCard({ product, index = 0 }) {
 
   const handleMouseMove = (e) => {
     if (isTouch || prefersReduced || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: Number((-y * 5.5).toFixed(2)),
-      rotateY: Number((x * 5.5).toFixed(2)),
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const node = cardRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width - 0.5;
+      const y = (clientY - rect.top) / rect.height - 0.5;
+      const rx = (-y * 5.5).toFixed(2);
+      const ry = (x * 5.5).toFixed(2);
+      node.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg)`;
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (cardRef.current) {
+      cardRef.current.style.transform = '';
+    }
   };
 
   const handleWishlistClick = async (e) => {
@@ -123,18 +143,12 @@ export default function ProductCard({ product, index = 0 }) {
   return (
     <motion.article
       ref={cardRef}
-      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+      initial={prefersReduced ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25) }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.12) }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        transform:
-          !isTouch && !prefersReduced
-            ? `perspective(950px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`
-            : undefined,
-      }}
       className="orve-product-card"
     >
       <Link to={`/product/${product.slug || product.id}`} className="orve-product-card__media-link">
@@ -142,7 +156,10 @@ export default function ProductCard({ product, index = 0 }) {
           <img
             src={imgSrc}
             alt={product.name}
+            width="717"
+            height="960"
             loading="lazy"
+            decoding="async"
             onError={() => setImgSrc(FALLBACK_IMAGE)}
             className="orve-product-card__img"
           />
@@ -195,3 +212,5 @@ export default function ProductCard({ product, index = 0 }) {
     </motion.article>
   );
 }
+
+export default memo(ProductCard);

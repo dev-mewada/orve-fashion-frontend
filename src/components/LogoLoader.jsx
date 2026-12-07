@@ -6,6 +6,7 @@ export default function LogoLoader({ onComplete }) {
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false;
+    if (window.location.pathname !== '/') return false;
     return !sessionStorage.getItem('orve_intro_played');
   });
 
@@ -15,7 +16,7 @@ export default function LogoLoader({ onComplete }) {
       return undefined;
     }
 
-    const duration = prefersReduced ? 250 : 1250;
+    const duration = prefersReduced ? 150 : 380;
     const timer = setTimeout(() => {
       sessionStorage.setItem('orve_intro_played', '1');
       setVisible(false);
@@ -30,8 +31,8 @@ export default function LogoLoader({ onComplete }) {
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ y: '-100%', opacity: 0.98 }}
-          transition={{ duration: prefersReduced ? 0.15 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: '-12%' }}
+          transition={{ duration: prefersReduced ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: 'fixed',
             inset: 0,
@@ -43,18 +44,19 @@ export default function LogoLoader({ onComplete }) {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '1rem',
-            pointerEvents: 'auto',
+            pointerEvents: 'none',
           }}
           aria-label="ORVÉ loading"
         >
           <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, letterSpacing: '0.42em' }}
-            animate={{ opacity: 1, letterSpacing: '0.26em' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
               fontWeight: 600,
+              letterSpacing: '0.26em',
             }}
           >
             ORVÉ
@@ -62,7 +64,7 @@ export default function LogoLoader({ onComplete }) {
           <motion.div
             initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             style={{
               width: '140px',
               height: '2px',

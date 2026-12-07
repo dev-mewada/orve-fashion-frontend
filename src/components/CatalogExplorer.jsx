@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import SearchIcon from '@mui/icons-material/Search';
 import TuneIcon from '@mui/icons-material/Tune';
@@ -40,8 +40,22 @@ export default function CatalogExplorer({
   const [category, setCategory] = useState(initialCat);
   const [minPrice, setMinPrice] = useState(searchParams.get('minPrice') || '');
   const [maxPrice, setMaxPrice] = useState(searchParams.get('maxPrice') || '');
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
+  const [debouncedMinPrice, setDebouncedMinPrice] = useState(minPrice);
+  const [debouncedMaxPrice, setDebouncedMaxPrice] = useState(maxPrice);
   const [sort, setSort] = useState(searchParams.get('sort') || 'newest');
   const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
+  const abortControllerRef = useRef(null);
+  const requestSeqRef = useRef(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setDebouncedMinPrice(minPrice);
+      setDebouncedMaxPrice(maxPrice);
+    }, 280);
+    return () => clearTimeout(timer);
+  }, [search, minPrice, maxPrice]);
 
   useEffect(() => {
     if (fixedCategory) {
@@ -81,33 +95,55 @@ export default function CatalogExplorer({
   }, [searchParams]);
 
   const fetchCatalog = useCallback(async () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const reqId = ++requestSeqRef.current;
+
     setLoading(true);
     setError('');
     try {
-      const data = await catalogApi.getProducts({
-        category: fixedCategory || (category !== 'all' ? category : undefined),
-        search: search.trim() || undefined,
-        minPrice: minPrice || undefined,
-        maxPrice: maxPrice || undefined,
-        sort,
-        page,
-        limit: 20,
-      });
+      const data = await catalogApi.getProducts(
+        {
+          category: fixedCategory || (category !== 'all' ? category : undefined),
+          search: debouncedSearch.trim() || undefined,
+          minPrice: debouncedMinPrice || undefined,
+          maxPrice: debouncedMaxPrice || undefined,
+          sort,
+          page,
+          limit: 20,
+        },
+        { signal: controller.signal }
+      );
+      if (reqId !== requestSeqRef.current) return;
       setProducts(data.items || []);
       setPagination(data.pagination || { page: 1, totalPages: 1, total: 0 });
     } catch (err) {
+      if (controller.signal.aborted || reqId !== requestSeqRef.current) return;
       setError(err.message || 'Could not load catalog from ORVÉ API.');
     } finally {
-      setLoading(false);
+      if (reqId === requestSeqRef.current) {
+        setLoading(false);
+      }
     }
-  }, [fixedCategory, category, search, minPrice, maxPrice, sort, page]);
+  }, [fixedCategory, category, debouncedSearch, debouncedMinPrice, debouncedMaxPrice, sort, page]);
 
   useEffect(() => {
     fetchCatalog();
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+    };
   }, [fetchCatalog]);
 
   const handleApplySearch = (e) => {
     e.preventDefault();
+    setDebouncedSearch(search);
+    setDebouncedMinPrice(minPrice);
+    setDebouncedMaxPrice(maxPrice);
     setPage(1);
     const next = {};
     if (search.trim()) next.q = search.trim();
@@ -120,9 +156,12 @@ export default function CatalogExplorer({
 
   const handleResetFilters = () => {
     setSearch('');
+    setDebouncedSearch('');
     if (!fixedCategory) setCategory(collectionTabs?.[0]?.slug || 'all');
     setMinPrice('');
     setMaxPrice('');
+    setDebouncedMinPrice('');
+    setDebouncedMaxPrice('');
     setSort('newest');
     setPage(1);
     setSearchParams({});
@@ -139,7 +178,15 @@ export default function CatalogExplorer({
           </div>
           {heroImage && (
             <div className="orve-catalog__hero-media">
-              <img src={heroImage} alt={title} />
+              <img
+                src={heroImage}
+                alt={title}
+                width="960"
+                height="720"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
             </div>
           )}
         </div>

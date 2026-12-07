@@ -208,6 +208,11 @@ export default function HomePage() {
               <img
                 src="/images/hero-runway.jpg"
                 alt="ORVÉ model in oversized Deep Navy wool trench over Warm Cream silk tailoring"
+                width="1280"
+                height="714"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
                 className="orve-hero__img"
               />
             </div>
@@ -249,7 +254,14 @@ export default function HomePage() {
         <div className="orve-collections__grid">
           <Link to="/women" className="orve-cat-card orve-cat-card--tall">
             <div className="orve-cat-card__media js-clip-reveal">
-              <img src="/images/women-editorial.jpg" alt="ORVÉ Women Collection" />
+              <img
+                src="/images/women-editorial.jpg"
+                alt="ORVÉ Women Collection"
+                width="717"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="orve-cat-card__overlay">
               <span className="orve-cat-card__num">01 / WOMEN</span>
@@ -263,7 +275,14 @@ export default function HomePage() {
           <div className="orve-collections__stack">
             <Link to="/men" className="orve-cat-card orve-cat-card--navy">
               <div className="orve-cat-card__media js-clip-reveal">
-                <img src="/images/men-editorial.jpg" alt="ORVÉ Men Collection" />
+                <img
+                  src="/images/men-editorial.jpg"
+                  alt="ORVÉ Men Collection"
+                  width="717"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="orve-cat-card__overlay">
                 <span className="orve-cat-card__num">02 / MEN</span>
@@ -276,7 +295,14 @@ export default function HomePage() {
 
             <Link to="/kids" className="orve-cat-card orve-cat-card--navy">
               <div className="orve-cat-card__media js-clip-reveal">
-                <img src="/images/kids-girls-dress.jpg" alt="ORVÉ Kids Collection" />
+                <img
+                  src="/images/kids-girls-dress.jpg"
+                  alt="ORVÉ Kids Collection"
+                  width="717"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="orve-cat-card__overlay">
                 <span className="orve-cat-card__num">03 / KIDS</span>
@@ -289,7 +315,14 @@ export default function HomePage() {
 
             <Link to="/accessories" className="orve-cat-card orve-cat-card--orange">
               <div className="orve-cat-card__media js-clip-reveal">
-                <img src="/images/accessories-editorial.jpg" alt="ORVÉ Accessories Collection" />
+                <img
+                  src="/images/accessories-editorial.jpg"
+                  alt="ORVÉ Accessories Collection"
+                  width="960"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="orve-cat-card__overlay">
                 <span className="orve-cat-card__num">04 / ACCESSORIES</span>
@@ -424,7 +457,10 @@ export default function HomePage() {
                 <img
                   src={item.primaryImage || item.images?.[0]?.imageUrl || '/images/hero-runway.jpg'}
                   alt={item.name}
+                  width="717"
+                  height="960"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="orve-runway-slide__meta">
@@ -444,6 +480,10 @@ export default function HomePage() {
             <img
               src="/images/women-orange-suit.jpg"
               alt="ORVÉ Act II Burnt Orange Campaign"
+              width="717"
+              height="960"
+              loading="lazy"
+              decoding="async"
               className="orve-campaign__img js-parallax-img"
             />
           </div>
@@ -516,10 +556,24 @@ export default function HomePage() {
           </div>
           <div className="orve-story__collage">
             <div className="orve-story__img-a js-clip-reveal">
-              <img src="/images/men-cream-overshirt.jpg" alt="ORVÉ atelier tailoring" />
+              <img
+                src="/images/men-cream-overshirt.jpg"
+                alt="ORVÉ atelier tailoring"
+                width="717"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="orve-story__img-b js-clip-reveal">
-              <img src="/images/acc-navy-sunglasses.jpg" alt="ORVÉ architectural eyewear" />
+              <img
+                src="/images/acc-navy-sunglasses.jpg"
+                alt="ORVÉ architectural eyewear"
+                width="717"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
